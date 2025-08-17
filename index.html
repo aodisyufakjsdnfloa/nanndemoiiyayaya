@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>はじめてのウェブページ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        
+        h1 {
+            color: #333;
+        }
+
+        p {
+            font-size: 1.2em;
+        }
+
+        .colorful-text {
+            transition: color 0.5s ease-in-out;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>はじめてのウェブページへようこそ！</h1>
+    <p id="myText" class="colorful-text">下のボタンを押して色を変えてみよう！</p>
+    <button onclick="changeColor()">色を変える</button>
+
+    <script>
+        // 色のリストを定義します
+        const colors = ['#FF5733', '#33C1FF', '#FFBD33', '#8D33FF', '#33FF57'];
+        let colorIndex = 0;
+
+        /**
+         * テキストの色を変更する関数です。
+         */
+        function changeColor() {
+            // 色を変える対象の要素を取得します
+            const textElement = document.getElementById('myText');
+
+            // 色のリストから次の色を選びます
+            textElement.style.color = colors[colorIndex];
+
+            // インデックスを増やし、リストの最後に達したら最初に戻します
+            colorIndex = (colorIndex + 1) % colors.length;
+        }
+    </script>
+
+</body>
+</html>
